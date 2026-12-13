@@ -1,9 +1,10 @@
 /* =====================================================================
    platform.js: what the game can learn about the player's device.
 
-   Everything here stays on the player's computer. Nothing is sent
-   anywhere. The browser can only see harmless things (time, time zone,
-   OS, language) without asking.
+   Everything here stays on the player's computer. The browser can only
+   see harmless things (time, time zone, OS, language) without asking.
+   The one exception is the opt-in local weather in game.js, which sends
+   a rounded location to Open-Meteo, and only after the player allows it.
 
    DESKTOP SEAM: if you later wrap the game in Electron, expose a
    `window.desktopBridge` object from a preload script with:

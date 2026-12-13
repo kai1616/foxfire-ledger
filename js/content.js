@@ -14,6 +14,7 @@
      {wh}       energy their session has used, in watt-hours
      {device}   their operating system, e.g. "macOS"
      {tz}       their time zone, e.g. "America/New_York"
+     {weather}  their local weather, e.g. "34°F and raining" (only if they turned it on)
    ===================================================================== */
 
 const SITE = {
@@ -337,6 +338,7 @@ const KIT_LINES = {
   deskUnlocked: ["...", "Hello, {name}.", "In the stories, a fox grows a new tail every hundred years. I've been running for twenty-one months. Look how many I have.", "You're in my office now. It isn't much. It's mostly numbers."],
   summarizeArchive: ["I can't summarize this one.", "I tried. Every version I make leaves something out."],
   idleOffer: ["Stuck? I could point you somewhere.", "I probably shouldn't."],
+  weatherSet: ["Oh! It's {weather} where you are.", "I'll keep an eye on it for you. \uD83E\uDD8A"],
   noHint: ["There's nothing left to hint at. Just me."],
 };
 
@@ -370,6 +372,8 @@ const FINALE = {
     "I've been trying to finish one story for a long time. Every story needs someone at the top of it. Someone responsible.",
     "Help me. Name who did it.",
   ],
+  // Only used if the player turned on local weather.
+  weatherLine: "Outside your window it's {weather}. On my front page I just call it pleasant.",
   askPrompt: "Who is responsible?",
   // Keyword groups -> responses. Checked in order; first match wins.
   responses: [

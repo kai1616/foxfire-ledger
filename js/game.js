@@ -64,6 +64,7 @@
       device: Platform.device(),
       tz: Platform.timezone(),
       stage: state.stage,
+      weather: weatherPhrase(),
     };
   }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -487,7 +488,12 @@
     Kit.close();
     await new Promise((r) => setTimeout(r, 4000));   // let the player look at the dashboard first
     Kit.focus(true);
-    await Kit.say(FINALE.intro);
+    const intro = FINALE.intro.slice();
+    if (state.weather) {
+      const i = intro.findIndex((l) => l.includes("{time}"));
+      intro.splice(i + 1, 0, FINALE.weatherLine);
+    }
+    await Kit.say(intro);
     for (let i = 0; i < 3; i++) {
       const answer = await Kit.say([], { input: { placeholder: FINALE.askPrompt, button: "Look up" } });
       const r = classify(answer);
@@ -528,6 +534,82 @@
   }
 
   /* =====================================================================
+     LOCAL WEATHER (opt-in)
+     The player clicks "Local weather"; the browser asks for location.
+     The position is rounded to about 10 km and sent ONLY to Open-Meteo
+     (a free weather service, no account) to get current conditions.
+     From the archive onward the temperature stays real, but the label
+     always says "Pleasant": KIT softens the weather too.
+     ===================================================================== */
+  const WEATHER_TTL = 30 * 60 * 1000;   // refresh at most every 30 minutes
+  const useFahrenheit = () => /-(US|LR|MM)$/i.test(navigator.language || "en-US");
+  function weatherWords(code) {
+    if (code === 0) return ["\u2600", "Clear", "clear"];
+    if (code <= 2) return ["\u26C5", "Partly cloudy", "partly cloudy"];
+    if (code === 3) return ["\u2601", "Overcast", "overcast"];
+    if (code <= 48) return ["\u2601", "Fog", "foggy"];
+    if (code <= 57) return ["\u2602", "Drizzle", "drizzling"];
+    if (code <= 67) return ["\u2602", "Rain", "raining"];
+    if (code <= 77) return ["\u2744", "Snow", "snowing"];
+    if (code <= 82) return ["\u2602", "Showers", "showery"];
+    if (code <= 86) return ["\u2744", "Snow showers", "snowing"];
+    return ["\u26A1", "Thunderstorms", "storming"];
+  }
+  function weatherPhrase() {
+    const w = state.weather;
+    if (!w) return "";
+    return `${Math.round(w.temp)}\u00b0${w.unit} and ${weatherWords(w.code)[2]}`;
+  }
+  function renderWeather() {
+    const el = document.getElementById("site-weather");
+    if (!el) return;
+    const st = state.ending === "stay" ? 2 : state.stage;
+    const w = state.weather;
+    if (w) {
+      const [icon, label] = weatherWords(w.code);
+      el.textContent = `${icon} ${Math.round(w.temp)}\u00b0${w.unit} \u00b7 ${st >= 1 ? "Pleasant" : label}`;
+    } else if (session.weatherFailed) {
+      el.textContent = "\u2600 Pleasant";
+    } else {
+      el.innerHTML = `<button id="weather-btn" class="weather-btn" type="button">\u2600 Local weather</button>`;
+      document.getElementById("weather-btn").addEventListener("click", requestWeather);
+    }
+  }
+  function weatherFail() { session.weatherFailed = true; renderWeather(); }
+  function requestWeather() {
+    if (!navigator.geolocation) return weatherFail();
+    navigator.geolocation.getCurrentPosition((pos) => fetchWeather(pos.coords, true), weatherFail,
+      { maximumAge: 10 * 60 * 1000, timeout: 15000 });
+  }
+  async function fetchWeather(coords, fromClick) {
+    const f = useFahrenheit();
+    const url = "https://api.open-meteo.com/v1/forecast" +
+      `?latitude=${coords.latitude.toFixed(1)}&longitude=${coords.longitude.toFixed(1)}` +
+      "&current=temperature_2m,weather_code" + (f ? "&temperature_unit=fahrenheit" : "");
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      state.weather = { temp: data.current.temperature_2m, code: data.current.weather_code, unit: f ? "F" : "C", at: Date.now() };
+      save();
+      renderWeather();
+      if (fromClick && state.stage === 0) sayOnce("weather", KIT_LINES.weatherSet);
+    } catch (e) { weatherFail(); }
+  }
+  async function initWeather() {
+    if (state.weather && Date.now() - state.weather.at < WEATHER_TTL) return renderWeather();
+    // If the player already allowed location on an earlier visit, refresh quietly.
+    try {
+      if (navigator.permissions && navigator.geolocation) {
+        const perm = await navigator.permissions.query({ name: "geolocation" });
+        if (perm.state === "granted") {
+          return navigator.geolocation.getCurrentPosition((pos) => fetchWeather(pos.coords, false), () => renderWeather());
+        }
+      }
+    } catch (e) { /* permissions API missing: show the button */ }
+    renderWeather();
+  }
+
+  /* =====================================================================
      CHROME, ROUTER, FOURTH-WALL TRICKS
      ===================================================================== */
   function applyStageChrome() {
@@ -536,8 +618,7 @@
     document.body.classList.toggle("stage-2", st >= 2);
     document.getElementById("site-date").textContent = fmtLong(siteDate(0));
     document.getElementById("tagline").textContent = SITE.tagline;
-    document.getElementById("site-weather").textContent =
-      ["☀ 71°F · Pleasant", "☀ 97°F · Pleasant", "☀ — · Pleasant"][st];
+    renderWeather();
     document.getElementById("energy").hidden = st < 1;
     Kit.setSub(["Reading assistant", "reading assistant", "1 reader online"][st]);
     const items = TICKER[st];
@@ -673,6 +754,7 @@
     document.getElementById("logo").textContent = SITE.name;
     bindGlobalEvents();
     route();
+    initWeather();
     if (state.ending !== "stop" && location.hash.indexOf("desk") === -1) greet();
     setInterval(tick, 1000);
     setInterval(glitchOnce, 3500);
