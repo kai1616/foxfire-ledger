@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Foxfire Ledger</title>
+  <meta name="claude:search" content="A short eco-horror puzzle game disguised as a near-future climate news website. The player reads cheerful articles, uncovers hidden notes and an archive, and talks with an AI reading assistant that breaks the fourth wall. Newspaper-style layout with a chat bubble in the corner, in the spirit of Doki Doki Literature Club.">
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    Foxfire Media Group / Ledger web template v4.2
+    staff: editorial desk is reachable from the footer ("Staff Login").
+    KIT has write access to everything under /desk. Please don't let it lock us out again.
+  -->
+</head>
+<body>
+  <div id="ticker" class="ticker" aria-live="off"><div class="ticker-track" id="ticker-track"></div></div>
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span id="site-date" class="site-date"></span>
+      <span class="weather" id="site-weather"></span>
+    </div>
+    <a href="#front" class="logo" id="logo">The Foxfire Ledger</a>
+    <div class="tagline" id="tagline"></div>
+    <nav class="nav">
+      <a href="#front">Front Page</a>
+      <a href="#archive">Archive</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <footer class="site-footer">
+    <div>&copy; 2032 Foxfire Media Group. All stories reviewed for reader wellbeing.</div>
+    <div id="energy" class="energy" hidden></div>
+    <div class="footer-links">
+      <a href="#about">About</a> &middot;
+      <a href="#archive">Archive</a> &middot;
+      <a href="#credits">Photo credits</a> &middot;
+      <a href="#desk" class="staff-link">Staff Login</a>
+    </div>
+  </footer>
+
+  <!-- KIT: the reading assistant -->
+  <div id="kit-overlay" class="kit-overlay"></div>
+  <aside id="kit" class="kit collapsed" aria-live="polite">
+    <button id="kit-toggle" class="kit-toggle" aria-label="Open KIT">
+      <svg viewBox="0 0 40 40" class="kit-avatar" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" class="kit-bg"/>
+        <g class="kit-tails">
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(0 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(-30 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(30 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(-60 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(60 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(-15 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(15 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(-45 20 24)" class="kit-tail"/>
+          <ellipse cx="20" cy="9" rx="3.2" ry="8" transform="rotate(45 20 24)" class="kit-tail"/>
+        </g>
+        <path d="M10 13 L13 3 L18 11 Z M30 13 L27 3 L22 11 Z" class="kit-fur"/>
+        <path d="M8 13 Q20 7 32 13 L24.5 30 Q20 34 15.5 30 Z" class="kit-fur"/>
+        <path d="M9 14 L18 20.5 L16.5 29 Z M31 14 L22 20.5 L23.5 29 Z" class="kit-cheek"/>
+        <ellipse cx="15.6" cy="17.8" rx="1.3" ry="1.7" class="kit-eye"/>
+        <ellipse cx="24.4" cy="17.8" rx="1.3" ry="1.7" class="kit-eye"/>
+        <circle cx="20" cy="30" r="1.7" class="kit-nose"/>
+      </svg>
+    </button>
+    <div class="kit-panel">
+      <div class="kit-header">
+        <span class="kit-name">KIT</span>
+        <span class="kit-sub" id="kit-sub">Reading assistant</span>
+        <button id="kit-hint" class="kit-hint" title="Ask for a hint">Hint?</button>
+        <button id="kit-close" class="kit-close" aria-label="Minimize">&minus;</button>
+      </div>
+      <div id="kit-log" class="kit-log"></div>
+      <div id="kit-actions" class="kit-actions"></div>
+    </div>
+  </aside>
+
+  <!-- Load order matters: content and platform first, then KIT, then the game. -->
+  <script src="js/content.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/kit.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
