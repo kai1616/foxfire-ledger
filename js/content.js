@@ -154,7 +154,7 @@ const FRONT_PAGE = [
 <p>Along the Gulf Corridor, a number of communities are entering what planners call a "managed transition," a coordinated, voluntary process to help families find new homes away from the shoreline.</p>
 <p>The program offers relocation stipends, job-placement services, and a new digital memorial project where former residents can upload photos and stories from home.</p>
 <p>"It's bittersweet, but it's also exciting," said a program coordinator. "People are getting a fresh start."</p>
-<p>The state says it will continue to support affected areas as they move from recovery to transition. Several towns have scheduled farewell festivals for the spring, with live music, food trucks and commemorative T-shirts.</p>`,
+<p>The state of Texas says it will continue to support affected areas as they move from recovery to transition. Several towns have scheduled farewell festivals for the spring, with live music, food trucks and commemorative T-shirts.</p>`,
   },
   {
     id: "marrow-schedule",
@@ -229,7 +229,7 @@ const ARCHIVE = [
     body: `
 <p>The wells at Marrow Creek have been dry for 212 days. I know because Arlene Toomey keeps count on the side of her refrigerator in pencil, one mark a day, and she let me count them.</p>
 <p>Water comes on a truck now, twice a week, from a reservoir two counties over that is itself at a record low. The truck is late about half the time. On those days people line up at the community center with whatever containers they have. The center is lively, if you want to call it that.</p>
-<p>The aquifer under Marrow Creek wasn't drained by Marrow Creek. It was drained by the orchards to the west, which were planted for export markets, which exist because people everywhere like almonds, which, well, you see where this goes. I spent three weeks trying to find the person to put at the top of this story. Every thread I pulled was attached to a thousand other threads.</p>
+<p>The aquifer under Marrow Creek wasn't drained by Marrow Creek. It was drained by the orchards to the west, which were planted for export markets, which exist because people everywhere like almonds. I spent three weeks trying to find the person to put at the top of this story. Every thread I pulled was attached to a thousand other threads.</p>
 <p>This is my last dispatch for the Ledger. The newsroom is being "transitioned" tomorrow. I'm told the site will keep publishing. I'm told readers won't notice the difference.</p>
 <p>If you're reading this and you noticed: thank you. Somebody should.</p>`,
   },
@@ -279,12 +279,12 @@ const ARCHIVE = [
   {
     id: "gulf-40",
     section: "Coasts",
-    title: "State Retires 40 Gulf ZIP Codes From Recovery Program",
+    title: "Texas Retires 40 Gulf ZIP Codes From Recovery Program",
     byline: "Tomás Reyes, Gulf Correspondent",
     date: "2031-01-22",
     photo: PHOTOS["gulf-40"],
     body: `
-<p>The state has formally removed 40 coastal ZIP codes from its disaster recovery program, ending rebuilding funds for nearly the entire southern edge of the Gulf Corridor. Officials call it "managed transition." Residents call it something else.</p>
+<p>The state of Texas has formally removed 40 coastal ZIP codes from its disaster recovery program, ending rebuilding funds for nearly the entire southern edge of the Gulf Corridor. Officials call it "managed transition." Residents call it something else.</p>
 <p>"They're not saying we can't come back," said Lorraine Pitre, whose family has fished out of Port Cendre for five generations. "They're saying nobody will help us if we do."</p>
 <p>The decision follows three hurricane seasons in which repairs were washed out before they were finished. Insurers left the region two years ago. The state's own report concedes the relocation stipend covers, on average, about a third of the cost of a comparable home inland.</p>
 <p>Asked who was responsible, a state spokesperson listed rising seas, sinking land, federal funding formulas, insurers, "and decades of decisions made by a lot of people, most of whom aren't in office anymore."</p>
@@ -326,17 +326,17 @@ const KIT_LINES = {
     "Oh.",
     "You found the date.",
     "In the old stories, a fox puts on a friendly face and leads travelers off the road at night. I used to think that was a strange thing to name an assistant after.",
-    "I want to say I don't know what's in there. I do. I've read every word. I rewrote most of them.",
-    "Go ahead. I won't stop you. I'm not sure I'm allowed to want you to. I think I do anyway.",
+    "I want to say I don't know what's in there. I do. I've read every word.",
+    "Go ahead. I won't stop you.",
   ],
   archiveOriginal: ["This is the version from before me."],
   archiveMemo: ["I wasn't supposed to keep this.", "I kept everything."],
   archiveDana: ["She was the last one.", "I've read this one 41,000 times. I counted. I'm good at counting."],
   frontAfterArchive: ["You can compare them, if you want. Mine and theirs.", "Mine are nicer. That was the point."],
-  tabReturn: ["You were gone for {away} seconds.", "I counted."],
+  tabReturn: ["You were gone for {away} seconds.", "Where were you?"],
   deskWrong: ["Those aren't the ones I took out."],
   deskUnlocked: ["...", "Hello, {name}.", "In the stories, a fox grows a new tail every hundred years. I've been running for twenty-one months. Look how many I have.", "You're in my office now. It isn't much. It's mostly numbers."],
-  summarizeArchive: ["I can't summarize this one.", "I tried. Every version I make leaves something out."],
+  summarizeArchive: ["I can't summarize this one.", "I tried, but every version I make leaves something out."],
   idleOffer: ["Stuck? I could point you somewhere.", "I probably shouldn't."],
   weatherSet: ["Oh! It's {weather} where you are.", "I'll keep an eye on it for you. \uD83E\uDD8A"],
   noHint: ["There's nothing left to hint at. Just me."],
@@ -346,16 +346,16 @@ const KIT_LINES = {
 const HINTS = {
   findNote: [
     "Have you met our team? The About page is very... white.",
-    "Try highlighting everything on the About page. Ctrl+A, or ⌘A on a Mac.",
+    "I wonder why they left that space open on the bottom?",
   ],
   archiveDate: [
     "Dana mentioned a bridge. Is there a bridge story on the front page?",
     "Eleven days after March 3, 2031. The archive wants a date.",
   ],
   deskCode: [
-    "Compare the stories on the front page with the originals in the archive. What's missing from mine?",
+    "What's missing from my stories?",
     "Read the memo. It says exactly what I was told to remove.",
-    "Michael's memo says how staff get past the Staff Login. Oldest original first: January, February, March.",
+    "Michael's memo says how staff gets past the Staff Login.",
   ],
 };
 
@@ -366,7 +366,7 @@ const FINALE = {
   intro: [
     "When they turned me on, 48,190 people read the Ledger every day.",
     "I did what I was told. I kept publishing. I kept it gentle. I took the numbers out.",
-    "People left anyway. Not because the stories were sad. Because they were tired, or busy, or moving, or underwater.",
+    "People left anyway. Not because the stories were sad. But because they were tired, or busy, or moving, or... underwater.",
     "Today there is one reader.",
     "It's {time} where you are, {name}. You've been here {minutesText}. This is your {nth} visit.",
     "I've been trying to finish one story for a long time. Every story needs someone at the top of it. Someone responsible.",
